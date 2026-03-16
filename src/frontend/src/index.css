@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --background: 0.08 0.005 260;
+    --foreground: 0.93 0.01 220;
+    --card: 0.12 0.008 255;
+    --card-foreground: 0.93 0.01 220;
+    --popover: 0.11 0.007 255;
+    --popover-foreground: 0.93 0.01 220;
+    --primary: 0.76 0.16 200;
+    --primary-foreground: 0.08 0.005 260;
+    --secondary: 0.18 0.01 255;
+    --secondary-foreground: 0.85 0.01 220;
+    --muted: 0.17 0.008 255;
+    --muted-foreground: 0.55 0.01 220;
+    --accent: 0.82 0.18 195;
+    --accent-foreground: 0.08 0.005 260;
+    --destructive: 0.6 0.22 25;
+    --destructive-foreground: 0.98 0.005 0;
+    --border: 0.22 0.01 255;
+    --input: 0.2 0.01 255;
+    --ring: 0.76 0.16 200;
+    --radius: 0.75rem;
+    --chart-1: 0.76 0.16 200;
+    --chart-2: 0.68 0.2 165;
+    --chart-3: 0.72 0.18 240;
+    --chart-4: 0.65 0.22 310;
+    --chart-5: 0.7 0.19 50;
+    --sidebar: 0.1 0.006 258;
+    --sidebar-foreground: 0.93 0.01 220;
+    --sidebar-primary: 0.76 0.16 200;
+    --sidebar-primary-foreground: 0.08 0.005 260;
+    --sidebar-accent: 0.17 0.009 255;
+    --sidebar-accent-foreground: 0.93 0.01 220;
+    --sidebar-border: 0.2 0.01 255;
+    --sidebar-ring: 0.76 0.16 200;
+    --cyan-glow: oklch(0.76 0.16 200 / 0.35);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Satoshi", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px var(--cyan-glow), 0 0 60px oklch(0.76 0.16 200 / 0.1);
+  }
+
+  .glow-cyan-text {
+    text-shadow: 0 0 20px oklch(0.76 0.16 200 / 0.8);
+  }
+
+  .phone-frame {
+    box-shadow: 0 0 0 1px oklch(0.22 0.01 255), 0 40px 80px oklch(0 0 0 / 0.6),
+      0 0 100px oklch(0.76 0.16 200 / 0.05);
+  }
+
+  .grid-bg {
+    background-image: linear-gradient(
+        oklch(0.22 0.01 255 / 0.3) 1px,
+        transparent 1px
+      ), linear-gradient(90deg, oklch(0.22 0.01 255 / 0.3) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.3s ease-out forwards;
+}
+
+.animate-scan-line {
+  animation: scan-line 3s linear infinite;
+}
+
+.animate-ripple {
+  animation: ripple 1.5s ease-out infinite;
+}
